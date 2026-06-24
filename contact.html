@@ -1,0 +1,69 @@
+/* OutreachX — Brand tokens & shared primitives */
+
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=jetbrains-mono@400,500&display=swap');
+
+:root {
+  /* Core palette */
+  --ox-navy:        #363955;
+  --ox-blue:        #54668E;
+  --ox-blue-2:      #6F82A7;
+  --ox-blue-3:      #A7B3C7;
+  --ox-mist:        #E7E9EE;
+  /* Accents */
+  --ox-acc-1:       #5C6D8F;
+  --ox-acc-2:       #8092B4;
+  --ox-acc-3:       #B1BED7;
+  --ox-acc-4:       #D6D9E2;
+  /* Surfaces */
+  --ox-ink:         #14172A;       /* near-black navy */
+  --ox-ink-2:       #1B1F35;
+  --ox-paper:       #F4F5F8;
+  --ox-paper-warm:  #FAFAF7;
+  --ox-line:        rgba(54,57,85,0.12);
+  --ox-line-dark:   rgba(231,233,238,0.12);
+
+  /* Type */
+  --ox-sans:  'Satoshi', system-ui, -apple-system, sans-serif;
+  --ox-mono:  'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ox-sans);
+  color: var(--ox-navy);
+  background: var(--ox-paper-warm);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+/* Display type */
+.h-display {
+  font-family: var(--ox-sans);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.h-display-tight {
+  font-family: var(--ox-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.mono {
+  font-family: var(--ox-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  font-family: var(--ox-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ox-blue);
+}

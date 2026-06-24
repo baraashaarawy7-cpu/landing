@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OutreachX — Get in touch</title>
+<link rel="stylesheet" href="site.css"/>
+<style>
+  body { background: var(--ox-ink); color: var(--ox-mist); }
+  .site-footer { background: #0d1024; }
+  .page-head { padding: 140px 0 32px; }
+  .page-head h1 {
+    font-weight: 900;
+    font-size: clamp(72px, 12vw, 220px);
+    letter-spacing: -0.05em;
+    line-height: 0.86;
+    margin: 24px 0 0;
+    color: var(--ox-mist);
+  }
+  .page-head h1 em { font-style: italic; color: var(--ox-blue-3); font-weight: 500; }
+
+  .contact-grid {
+    padding: 64px 0 96px;
+  }
+  .contact-grid .row { gap: 48px; align-items: start; }
+
+  .form-card {
+    grid-column: span 7;
+    background: var(--ox-paper-warm);
+    color: var(--ox-navy);
+    padding: 56px 48px;
+    border: 1px solid var(--ox-line-dark);
+  }
+  .form-card .label {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .form-card .field { margin-bottom: 28px; }
+  .form-card input, .form-card select, .form-card textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--ox-line);
+    background: #fff;
+    font: inherit;
+    color: var(--ox-navy);
+    transition: border-color 200ms;
+  }
+  .form-card input:focus, .form-card select:focus, .form-card textarea:focus {
+    outline: none;
+    border-color: var(--ox-navy);
+  }
+  .form-card .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .form-card .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .form-card .pill {
+    padding: 8px 14px;
+    border: 1px solid var(--ox-line);
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+    cursor: pointer;
+    user-select: none;
+    transition: all 200ms;
+  }
+  .form-card .pill:hover { border-color: var(--ox-navy); }
+  .form-card .pill.active { background: var(--ox-navy); color: var(--ox-mist); border-color: var(--ox-navy); }
+  .form-card h2 {
+    font-weight: 900;
+    font-size: 40px;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+  }
+  .form-card .sub {
+    color: var(--ox-blue);
+    margin: 0 0 40px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .form-card .submit-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px;
+  }
+  .form-card .note {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+  }
+
+  .info {
+    grid-column: span 5;
+    color: var(--ox-mist);
+  }
+  .info .block {
+    padding: 28px 0;
+    border-top: 1px solid var(--ox-line-dark);
+  }
+  .info .block:last-child { border-bottom: 1px solid var(--ox-line-dark); }
+  .info .block .k {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+    margin-bottom: 12px;
+  }
+  .info .block .v {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .info .block .v a { color: var(--ox-mist); border-bottom: 1px solid var(--ox-blue-2); padding-bottom: 2px;}
+  .info .block .v a:hover { color: var(--ox-blue-3); }
+  .info .block p { color: var(--ox-blue-3); font-size: 14px; line-height: 1.5; margin: 12px 0 0; }
+
+  /* Slot pickers */
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot {
+    padding: 12px;
+    border: 1px solid var(--ox-line);
+    text-align: center;
+    cursor: pointer;
+    transition: all 200ms;
+  }
+  .slot:hover { border-color: var(--ox-navy); }
+  .slot.active { background: var(--ox-navy); color: var(--ox-mist); border-color: var(--ox-navy); }
+  .slot.taken { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+  .slot .d { font-family: var(--ox-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: inherit; opacity: 0.7; }
+  .slot .t { font-weight: 700; font-size: 16px; margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    .form-card, .info { grid-column: span 12; }
+    .form-card { padding: 32px 24px; }
+    .form-card .row-2 { grid-template-columns: 1fr; }
+    .slots { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav dark">
+  <a href="index.html" class="brand">
+    <svg class="x" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M 8 3 L 32 3 L 92 97 L 68 97 Z"/>
+      <path d="M 92 3 L 68 3 L 8 97 L 32 97 Z"/>
+    </svg>
+    <span class="name">OUTREACHX</span>
+  </a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <a href="mailto:hello@outreachx.com" class="cta">hello@outreachx.com</a>
+</nav>
+
+<section class="page-head" data-screen-label="05 Contact — Head">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ox-blue-2);">[ 05 ] &nbsp;Get in touch</div>
+    <h1>Let's <em>build</em><br/>your engine.</h1>
+  </div>
+</section>
+
+<section class="contact-grid">
+  <div class="container">
+    <div class="row">
+
+      <form class="form-card" onsubmit="event.preventDefault(); alert('Form submitted (demo).'); return false;">
+        <h2>Book a 30-min call.</h2>
+        <p class="sub">Tell us a little about you, pick a slot, we'll confirm within 24 hours and send a calendar invite.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label class="label">First name</label>
+            <input type="text" required placeholder="Baraa" />
+          </div>
+          <div class="field">
+            <label class="label">Last name</label>
+            <input type="text" required placeholder="Shaarawy" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Work email</label>
+          <input type="email" required placeholder="you@company.com" />
+        </div>
+
+        <div class="row-2" style="grid-template-columns: 1.4fr 1fr;">
+          <div class="field">
+            <label class="label">Company</label>
+            <input type="text" placeholder="Your company" />
+          </div>
+          <div class="field">
+            <label class="label">Region</label>
+            <select>
+              <option>UAE / GCC</option>
+              <option>UK / EU</option>
+              <option>USA / Canada</option>
+              <option>Rest of world</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">I'm interested in</label>
+          <div class="pill-row">
+            <span class="pill active" onclick="this.classList.toggle('active')">Outbound</span>
+            <span class="pill" onclick="this.classList.toggle('active')">Pipeline</span>
+            <span class="pill" onclick="this.classList.toggle('active')">RevOps</span>
+            <span class="pill" onclick="this.classList.toggle('active')">Strategy</span>
+            <span class="pill" onclick="this.classList.toggle('active')">Full engine</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Budget</label>
+          <div class="pill-row">
+            <span class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); this.classList.add('active');">$2k / mo</span>
+            <span class="pill active" onclick="this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); this.classList.add('active');">$3.5k / mo</span>
+            <span class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); this.classList.add('active');">$4.5k / mo</span>
+            <span class="pill" onclick="this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); this.classList.add('active');">Enterprise</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Pick a slot</label>
+          <div class="slots">
+            <div class="slot" onclick="this.parentElement.querySelectorAll('.slot').forEach(p=>p.classList.remove('active')); this.classList.add('active');"><div class="d">Mon · 18 May</div><div class="t">10:00</div></div>
+            <div class="slot active" onclick="this.parentElement.querySelectorAll('.slot').forEach(p=>p.classList.remove('active')); this.classList.add('active');"><div class="d">Mon · 18 May</div><div class="t">14:00</div></div>
+            <div class="slot taken"><div class="d">Tue · 19 May</div><div class="t">11:00</div></div>
+            <div class="slot" onclick="this.parentElement.querySelectorAll('.slot').forEach(p=>p.classList.remove('active')); this.classList.add('active');"><div class="d">Tue · 19 May</div><div class="t">16:00</div></div>
+            <div class="slot" onclick="this.parentElement.querySelectorAll('.slot').forEach(p=>p.classList.remove('active')); this.classList.add('active');"><div class="d">Wed · 20 May</div><div class="t">09:30</div></div>
+            <div class="slot" onclick="this.parentElement.querySelectorAll('.slot').forEach(p=>p.classList.remove('active')); this.classList.add('active');"><div class="d">Wed · 20 May</div><div class="t">15:00</div></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Anything else?</label>
+          <textarea rows="3" placeholder="Tell us about your ICP, current pipeline, what's broken…"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <span class="note">Reply within 24h · GMT+4</span>
+          <button type="submit" class="btn btn-primary">Send request →</button>
+        </div>
+      </form>
+
+      <aside class="info">
+        <div class="eyebrow" style="color: var(--ox-blue-2); margin-bottom: 8px;">/ Direct lines</div>
+
+        <div class="block">
+          <div class="k">Email</div>
+          <div class="v"><a href="mailto:hello@outreachx.com">hello@outreachx.com</a></div>
+          <p>Fastest way in. Read every morning, replied within 24h.</p>
+        </div>
+
+        <div class="block">
+          <div class="k">Office</div>
+          <div class="v">Dubai, UAE<br/>One Central · DIFC</div>
+          <p>Meetings by appointment. We come to you when it helps.</p>
+        </div>
+
+        <div class="block">
+          <div class="k">Hours</div>
+          <div class="v">Sun – Thu · 09:00 – 18:00 GMT+4</div>
+          <p>Weekend coverage for Revenue Engine clients.</p>
+        </div>
+
+        <div class="block">
+          <div class="k">Founder direct</div>
+          <div class="v">Baraa Shaarawy</div>
+          <p><a href="#" style="color:var(--ox-mist); border-bottom:1px solid var(--ox-blue-2);">LinkedIn</a> &nbsp; · &nbsp; <a href="mailto:baraa@outreachx.com" style="color:var(--ox-mist); border-bottom:1px solid var(--ox-blue-2);">baraa@outreachx.com</a></p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tagline outro -->
+<section style="padding: 96px 0 0;">
+  <div class="container">
+    <div style="border-top: 1px solid var(--ox-line-dark); padding-top: 64px;">
+      <h2 style="font-weight: 900; font-size: clamp(56px, 9vw, 144px); letter-spacing: -0.045em; line-height: 0.88; margin: 0;">
+        Excellence,<br/><em style="font-style:italic; color: var(--ox-blue-3); font-weight: 500;">through connection.</em>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row" style="padding-top: 64px;">
+      <div class="col"><h4>Studio</h4><p>Founded 2024</p><p>Baraa Shaarawy, Founder</p><p>Dubai · UAE</p></div>
+      <div class="col"><h4>Navigate</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div class="col"><h4>Disciplines</h4><a href="services.html">Outbound</a><a href="services.html">Pipeline</a><a href="services.html">RevOps</a><a href="services.html">Strategy</a></div>
+      <div class="col"><h4>Get in touch</h4><a href="mailto:hello@outreachx.com">hello@outreachx.com</a><a href="contact.html">Book a call</a><a href="#">LinkedIn</a></div>
+    </div>
+    <div class="legal"><div>© 2026 OutreachX. All rights reserved.</div><div>Built for revenue · Designed for trust</div></div>
+  </div>
+</footer>
+
+</body>
+</html>

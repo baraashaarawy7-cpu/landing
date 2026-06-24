@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OutreachX — Excellence Through Connection</title>
+<link rel="stylesheet" href="site.css"/>
+<style>
+  /* HOME-SPECIFIC */
+  .hero-section {
+    background: var(--ox-ink);
+    color: var(--ox-mist);
+    padding: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(231,233,238,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,233,238,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    position: absolute; inset: 0;
+    mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: end;
+  }
+  .hero-content .container { align-self: end; padding-bottom: 60px; }
+  .hero-headline { color: var(--ox-mist); }
+  .hero-headline .italic { color: var(--ox-blue-3); }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ox-line-dark);
+  }
+  .hero-meta .col h4 {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+    margin-bottom: 12px;
+  }
+  .hero-meta .col p {
+    color: var(--ox-blue-3);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 38ch;
+    margin: 0;
+  }
+  .hero-actions { display: flex; gap: 12px; margin-top: 20px; }
+
+  .hero-aside {
+    position: absolute;
+    right: 40px; top: 50%;
+    transform: translateY(-50%);
+    width: 360px; height: 480px;
+    z-index: 2;
+  }
+
+  /* Promise band */
+  .promise {
+    background: var(--ox-mist);
+    border-block: 1px solid var(--ox-line);
+  }
+  .promise .container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .promise .left {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+  }
+  .promise .right {
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 44px);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .promise .right em { color: var(--ox-blue); font-style: italic; font-weight: 500; }
+
+  /* Engine diagram */
+  .engine { padding: 96px 0 64px; }
+  .engine .row { gap: 0; border-left: 1px solid var(--ox-line); border-top: 1px solid var(--ox-line); }
+  .engine .stage {
+    grid-column: span 3;
+    padding: 32px 28px;
+    border-right: 1px solid var(--ox-line);
+    border-bottom: 1px solid var(--ox-line);
+    background: var(--ox-paper-warm);
+    transition: background 200ms;
+  }
+  .engine .stage:hover { background: var(--ox-mist); }
+  .engine .stage .step {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ox-blue);
+    margin-bottom: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .engine .stage h3 {
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .engine .stage p {
+    margin: 0;
+    color: var(--ox-blue);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* Services grid (preview) */
+  .services-preview .row { gap: 0; }
+  .services-preview .svc {
+    grid-column: span 6;
+    padding: 48px 32px;
+    border-top: 1px solid var(--ox-line);
+    border-right: 1px solid var(--ox-line);
+    background: var(--ox-paper-warm);
+    position: relative;
+    transition: background 200ms;
+  }
+  .services-preview .svc:hover { background: var(--ox-mist); }
+  .services-preview .svc:nth-child(2n) { border-right: none; }
+  .services-preview .svc:nth-last-child(-n+2) { border-bottom: 1px solid var(--ox-line); }
+  .services-preview .svc .num {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ox-blue);
+  }
+  .services-preview .svc h3 {
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: -0.025em;
+    margin: 16px 0 20px;
+    line-height: 1;
+  }
+  .services-preview .svc ul {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 8px;
+  }
+  .services-preview .svc li {
+    color: var(--ox-blue);
+    font-size: 15px;
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+  }
+  .services-preview .svc li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 8px; height: 1px;
+    background: var(--ox-blue-2);
+  }
+
+  /* Logos / clients */
+  .clients-band {
+    background: var(--ox-ink);
+    color: var(--ox-mist);
+  }
+  .clients-band .marquee-track span { font-size: 28px; }
+
+  /* Case study spotlight */
+  .case-spot { background: var(--ox-navy); color: var(--ox-mist); }
+  .case-spot .row { align-items: center; }
+  .case-spot .copy { grid-column: span 6; }
+  .case-spot .img { grid-column: span 6; height: 520px; }
+  .case-spot .copy h2 {
+    font-weight: 900;
+    font-size: clamp(40px, 5.5vw, 72px);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin: 24px 0 32px;
+  }
+  .case-spot .copy h2 em { font-style: italic; font-weight: 500; color: var(--ox-blue-3); }
+  .case-spot .copy p { color: var(--ox-blue-3); font-size: 17px; line-height: 1.55; max-width: 44ch; margin: 0 0 32px; }
+  .case-spot .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+  .case-spot .stats .stat .n {
+    font-weight: 900;
+    font-size: 48px;
+    letter-spacing: -0.03em;
+    color: var(--ox-mist);
+    line-height: 1;
+  }
+  .case-spot .stats .stat .k {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+    margin-top: 8px;
+  }
+
+  /* Testimonial */
+  .testimonial { background: var(--ox-paper-warm); }
+  .testimonial blockquote {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(32px, 4.2vw, 56px);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ox-navy);
+    max-width: 22ch;
+  }
+  .testimonial blockquote em { font-style: italic; color: var(--ox-blue); }
+  .testimonial .who {
+    margin-top: 40px;
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+  }
+
+  /* Big CTA */
+  .big-cta { background: var(--ox-ink); color: var(--ox-mist); position: relative; overflow: hidden; }
+  .big-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 50%, rgba(112,130,167,0.2), transparent 50%);
+  }
+  .big-cta .container { position: relative; }
+  .big-cta h2 {
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 144px);
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    margin: 0 0 48px;
+  }
+  .big-cta h2 em { font-style: italic; color: var(--ox-blue-3); font-weight: 500; }
+
+  @media (max-width: 1100px) {
+    .hero-aside { display: none; }
+    .hero-meta { grid-template-columns: 1fr; }
+    .engine .stage { grid-column: span 6; }
+    .services-preview .svc { grid-column: span 12; border-right: none !important; }
+    .case-spot .copy, .case-spot .img { grid-column: span 12; }
+    .case-spot .img { height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="site-nav dark">
+  <a href="index.html" class="brand">
+    <svg class="x" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M 8 3 L 32 3 L 92 97 L 68 97 Z"/>
+      <path d="M 92 3 L 68 3 L 8 97 L 32 97 Z"/>
+    </svg>
+    <span class="name">OUTREACHX</span>
+  </a>
+  <div class="links">
+    <a href="index.html" class="active">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="cta">Book a call →</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero-section" data-screen-label="01 Home — Hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-aside placeholder" style="border-radius:0;">
+    <div class="stair"></div>
+    <div class="silhouette"></div>
+    <div class="label">Concrete &nbsp;·&nbsp; figure ascending</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div style="display:flex; gap:32px; align-items:center; margin-bottom: 64px;">
+        <span class="eyebrow" style="color: var(--ox-blue-2);">[ 01 ] &nbsp; B2B Revenue Engine</span>
+        <span style="font-family: var(--ox-mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color: var(--ox-blue-3);">Dubai · London · NYC</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Excellence<br/>
+        through <span class="italic">connection.</span>
+      </h1>
+
+      <div class="hero-meta">
+        <div class="col">
+          <h4>The promise</h4>
+          <p>We don't run campaigns. We run <em style="color:var(--ox-mist); font-style:normal;">revenue</em> — from finding the lead to signing the contract. One engine, four disciplines, full ownership.</p>
+          <div class="hero-actions">
+            <a href="services.html" class="btn btn-primary on-dark">See the engine →</a>
+            <a href="contact.html" class="btn btn-ghost" style="color: var(--ox-mist);">Book a call</a>
+          </div>
+        </div>
+        <div class="col">
+          <h4>For</h4>
+          <p>B2B founders, RevOps leaders, and marketing heads who need pipeline that <em style="color:var(--ox-mist);font-style:normal;">closes</em>, not pipeline that looks good in a dashboard.</p>
+        </div>
+        <div class="col">
+          <h4>Trust</h4>
+          <p>15+ clients · 4 continents · across SaaS, real estate, cybersecurity, fintech and creator economy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promise band -->
+<section class="promise tight">
+  <div class="container">
+    <div class="left">⁄⁄ Positioning</div>
+    <div class="right">
+      We're not just an outreach agency. <em>We're a full revenue engine</em> — from finding the lead to signing the contract, OutreachX owns the entire process.
+    </div>
+  </div>
+</section>
+
+<!-- Engine: 4-step process -->
+<section class="engine">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="num">/ 02 — THE ENGINE</div>
+        <h2 class="big" style="margin-top: 16px;">Four stages.<br/>One owner.</h2>
+      </div>
+      <div class="tag">Lead → Contract</div>
+    </div>
+
+    <div class="row">
+      <div class="stage">
+        <div class="step"><span>01 · STRATEGY</span><span>→</span></div>
+        <h3>Define the target.</h3>
+        <p>ICP definition, market sizing, messaging strategy, channel mix. We start before the first email.</p>
+      </div>
+      <div class="stage">
+        <div class="step"><span>02 · OUTBOUND</span><span>→</span></div>
+        <h3>Open the door.</h3>
+        <p>LinkedIn, cold email and cold calling — sequenced, A/B tested, monitored. Real conversations, not blast.</p>
+      </div>
+      <div class="stage">
+        <div class="step"><span>03 · PIPELINE</span><span>→</span></div>
+        <h3>Run the cycle.</h3>
+        <p>Discovery, qualification, demo, follow-up. Our SDR + AE team carries deals through every stage.</p>
+      </div>
+      <div class="stage">
+        <div class="step"><span>04 · CLOSE</span><span>→</span></div>
+        <h3>Sign the contract.</h3>
+        <p>Negotiation, objection handling, closing. CRM hygiene and handover so revenue compounds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services preview -->
+<section class="services-preview tight" style="padding-top: 32px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="num">/ 03 — DISCIPLINES</div>
+        <h2 class="big" style="margin-top: 16px;">What we do.</h2>
+      </div>
+      <a href="services.html" class="tag" style="color: var(--ox-navy);">All services →</a>
+    </div>
+
+    <div class="row">
+      <div class="svc">
+        <div class="num">A. OUTBOUND</div>
+        <h3>Outreach & lead-gen.</h3>
+        <ul>
+          <li>LinkedIn outreach &amp; lead generation</li>
+          <li>Cold email sequences &amp; automation</li>
+          <li>Cold calling &amp; appointment setting</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="num">B. PIPELINE</div>
+        <h3>Pipeline & sales.</h3>
+        <ul>
+          <li>Full pipeline building &amp; management</li>
+          <li>End-to-end sales cycle management</li>
+          <li>Deal closing &amp; negotiation</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="num">C. TECH</div>
+        <h3>RevOps & systems.</h3>
+        <ul>
+          <li>RevOps &amp; sales automation</li>
+          <li>CRM setup &amp; management</li>
+          <li>Sales infrastructure &amp; workflow automation</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="num">D. STRATEGY</div>
+        <h3>Sales strategy.</h3>
+        <ul>
+          <li>Sales consultation &amp; strategy</li>
+          <li>ICP definition &amp; targeting</li>
+          <li>Outreach copy &amp; messaging strategy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clients band -->
+<section class="clients-band tight" data-screen-label="01 Home — Clients">
+  <div class="container">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 28px;">
+      <div class="eyebrow" style="color: var(--ox-blue-2);">/ 04 — SELECTED CLIENTS</div>
+      <a href="work.html" class="tag" style="color: var(--ox-blue-3);">See the work →</a>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Portent Media</span><span class="dot"></span>
+      <span>Destined Digital</span><span class="dot"></span>
+      <span>Nexada Media</span><span class="dot"></span>
+      <span>Hero Leads</span><span class="dot"></span>
+      <span>Iron Sights</span><span class="dot"></span>
+      <span>AppsTCH</span><span class="dot"></span>
+      <span>Home Offers America</span><span class="dot"></span>
+      <span>FlapKap</span><span class="dot"></span>
+      <span>RDASM Enterprises</span><span class="dot"></span>
+      <span>Common Group</span><span class="dot"></span>
+      <span>GSD IDEA</span><span class="dot"></span>
+      <span>RISE</span><span class="dot"></span>
+      <span>Callpalooza</span><span class="dot"></span>
+      <span>The Legal Podcast Network</span><span class="dot"></span>
+      <!-- duplicate for seamless loop -->
+      <span>Portent Media</span><span class="dot"></span>
+      <span>Destined Digital</span><span class="dot"></span>
+      <span>Nexada Media</span><span class="dot"></span>
+      <span>Hero Leads</span><span class="dot"></span>
+      <span>Iron Sights</span><span class="dot"></span>
+      <span>AppsTCH</span><span class="dot"></span>
+      <span>Home Offers America</span><span class="dot"></span>
+      <span>FlapKap</span><span class="dot"></span>
+      <span>RDASM Enterprises</span><span class="dot"></span>
+      <span>Common Group</span><span class="dot"></span>
+      <span>GSD IDEA</span><span class="dot"></span>
+      <span>RISE</span><span class="dot"></span>
+      <span>Callpalooza</span><span class="dot"></span>
+      <span>The Legal Podcast Network</span><span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- Case spotlight -->
+<section class="case-spot">
+  <div class="container">
+    <div class="row">
+      <div class="copy">
+        <div class="eyebrow" style="color: var(--ox-blue-3);">/ 05 — CASE NOTES · FLAPKAP</div>
+        <h2>From cold pipeline<br/>to <em>booked Q.</em></h2>
+        <p>Built a multi-channel SDR motion for FlapKap (Dubai) — LinkedIn-led prospecting, three-touch email sequence, calling layer for high-intent accounts.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">3.2×</div><div class="k">Qualified Meetings</div></div>
+          <div class="stat"><div class="n">42</div><div class="k">Days to first deal</div></div>
+          <div class="stat"><div class="n">11%</div><div class="k">Reply rate, e-mail</div></div>
+        </div>
+        <a href="work.html" class="btn btn-primary on-dark">Read all cases →</a>
+      </div>
+      <div class="img placeholder">
+        <div class="stair"></div>
+        <div class="silhouette"></div>
+        <div class="label">Case imagery · FlapKap (Dubai)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="testimonial">
+  <div class="container">
+    <div class="row" style="align-items: center;">
+      <div style="grid-column: span 2;">
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="var(--ox-blue)">
+          <path d="M 4 2 L 12 2 L 36 38 L 28 38 Z"/>
+          <path d="M 36 2 L 28 2 L 4 38 L 12 38 Z"/>
+        </svg>
+      </div>
+      <div style="grid-column: span 10;">
+        <blockquote>
+          “OutreachX didn't sell us campaigns. <em>They sold us a pipeline.</em> 90 days in, we'd closed deals that paid the engagement back six times over.”
+        </blockquote>
+        <div class="who">Operations Lead · Hero Leads (Dubai)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Big CTA -->
+<section class="big-cta">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ox-blue-2); margin-bottom: 32px;">/ 06 — THE ASK</div>
+    <h2>Let's <em>build</em> the engine<br/>that closes for you.</h2>
+    <div style="display:flex; gap:16px; flex-wrap: wrap;">
+      <a href="contact.html" class="btn btn-primary on-dark">Book a 30-min call →</a>
+      <a href="services.html" class="btn btn-ghost" style="color: var(--ox-mist);">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <h2>Excellence<br/>Through <em style="font-style:italic; font-weight:500; color: var(--ox-blue-3);">Connection.</em></h2>
+    </div>
+    <div class="row">
+      <div class="col">
+        <h4>Studio</h4>
+        <p>Founded 2024</p>
+        <p>Baraa Shaarawy, Founder</p>
+        <p>Dubai · UAE</p>
+      </div>
+      <div class="col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col">
+        <h4>Disciplines</h4>
+        <a href="services.html">Outbound</a>
+        <a href="services.html">Pipeline</a>
+        <a href="services.html">RevOps</a>
+        <a href="services.html">Strategy</a>
+      </div>
+      <div class="col">
+        <h4>Get in touch</h4>
+        <a href="mailto:hello@outreachx.com">hello@outreachx.com</a>
+        <a href="contact.html">Book a call</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="legal">
+      <div>© 2026 OutreachX. All rights reserved.</div>
+      <div>Built for revenue · Designed for trust</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OutreachX — About</title>
+<link rel="stylesheet" href="site.css"/>
+<style>
+  .page-head { padding: 140px 0 56px; }
+  .page-head h1 {
+    font-weight: 900;
+    font-size: clamp(64px, 11vw, 180px);
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    margin: 24px 0 0;
+  }
+  .page-head h1 em { font-style: italic; color: var(--ox-blue); font-weight: 500; }
+
+  .founder { background: var(--ox-mist); }
+  .founder .row { align-items: stretch; gap: 0; }
+  .founder .portrait {
+    grid-column: span 5;
+    height: 640px;
+  }
+  .founder .copy {
+    grid-column: span 7;
+    padding: 80px 64px;
+    background: var(--ox-paper-warm);
+  }
+  .founder .copy .quote {
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ox-navy);
+    max-width: 32ch;
+    margin: 32px 0 40px;
+  }
+  .founder .copy .quote em { font-style: italic; color: var(--ox-blue); }
+  .founder .name {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+  }
+  .founder p {
+    color: var(--ox-blue);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 16px;
+  }
+
+  .principles { background: var(--ox-paper-warm); }
+  .principles .row { gap: 0; border-top: 1px solid var(--ox-line); }
+  .principles .p {
+    grid-column: span 4;
+    padding: 48px 32px;
+    border-right: 1px solid var(--ox-line);
+    border-bottom: 1px solid var(--ox-line);
+    min-height: 280px;
+    display: flex; flex-direction: column;
+  }
+  .principles .p:nth-child(3n) { border-right: none; }
+  .principles .p .num {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ox-blue);
+    margin-bottom: 56px;
+  }
+  .principles .p h3 {
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .principles .p p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ox-blue);
+    margin: 0;
+  }
+
+  .numbers { background: var(--ox-ink); color: var(--ox-mist); }
+  .numbers .row { gap: 0; }
+  .numbers .n {
+    grid-column: span 3;
+    padding: 48px 32px;
+    border-left: 1px solid var(--ox-line-dark);
+  }
+  .numbers .n:first-child { border-left: none; }
+  .numbers .n .v {
+    font-weight: 900;
+    font-size: clamp(56px, 8vw, 120px);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--ox-mist);
+  }
+  .numbers .n .k {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+    margin-top: 16px;
+  }
+  .numbers h2 {
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin: 0 0 56px;
+  }
+  .numbers h2 em { font-style: italic; color: var(--ox-blue-3); font-weight: 500; }
+
+  /* Story split */
+  .story .row { gap: 64px; }
+  .story .l { grid-column: span 4; position: sticky; top: 120px; align-self: start; }
+  .story .l h2 {
+    font-weight: 900;
+    font-size: clamp(48px, 6vw, 80px);
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+  .story .l h2 em { font-style: italic; color: var(--ox-blue); font-weight: 500; }
+  .story .r { grid-column: span 8; }
+  .story .chapter {
+    padding-top: 48px;
+    border-top: 1px solid var(--ox-line);
+  }
+  .story .chapter:first-child { border-top: none; padding-top: 0; }
+  .story .chapter + .chapter { margin-top: 48px; }
+  .story .chapter .num {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ox-blue);
+  }
+  .story .chapter h3 {
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: -0.025em;
+    margin: 12px 0 16px;
+  }
+  .story .chapter p {
+    color: var(--ox-blue);
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  @media (max-width: 900px) {
+    .founder .portrait, .founder .copy { grid-column: span 12; }
+    .founder .portrait { height: 360px; }
+    .founder .copy { padding: 40px 24px; }
+    .principles .p { grid-column: span 12; border-right: none; }
+    .numbers .n { grid-column: span 6; border-left: none; }
+    .story .l, .story .r { grid-column: span 12; position: static; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">
+    <svg class="x" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M 8 3 L 32 3 L 92 97 L 68 97 Z"/>
+      <path d="M 92 3 L 68 3 L 8 97 L 32 97 Z"/>
+    </svg>
+    <span class="name">OUTREACHX</span>
+  </a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="cta">Book a call →</a>
+</nav>
+
+<section class="page-head" data-screen-label="04 About — Head">
+  <div class="container">
+    <div class="eyebrow">[ 04 ] &nbsp;About the studio</div>
+    <h1>Built by<br/>operators —<br/><em>for operators.</em></h1>
+  </div>
+</section>
+
+<!-- Founder -->
+<section class="founder tight" style="padding: 0;">
+  <div class="row" style="display: grid;">
+    <div class="portrait placeholder">
+      <div class="stair"></div>
+      <div class="silhouette"></div>
+      <div class="label">Founder portrait · Baraa Shaarawy</div>
+    </div>
+    <div class="copy">
+      <div class="name">/ Baraa Shaarawy &nbsp; — &nbsp; Founder</div>
+      <p class="quote">
+        “Pipeline that looks good in a dashboard is a story. <em>Pipeline that closes is a system.</em> We sell systems.”
+      </p>
+      <p>I spent years inside lead-gen and SDR rooms watching the same pattern repeat — agencies hand off a meeting and disappear, in-house teams cycle through tools, and revenue never compounds. OutreachX was built to fix that.</p>
+      <p>Our model is simple: we own the full motion. From the moment we define your ICP to the moment the contract is countersigned, one team is accountable. No handoffs, no finger-pointing, no dashboards that look good and convert nothing.</p>
+      <p>I'm based in Dubai. The team is distributed across UAE, UK, Egypt and the US — close to clients, native to markets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Numbers -->
+<section class="numbers">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ox-blue-2); margin-bottom: 16px;">/ 05 — Studio numbers</div>
+    <h2>The receipts.<br/><em>Not the rhetoric.</em></h2>
+    <div class="row">
+      <div class="n"><div class="v">15+</div><div class="k">Clients delivered</div></div>
+      <div class="n"><div class="v">4</div><div class="k">Continents served</div></div>
+      <div class="n"><div class="v">7</div><div class="k">Sectors covered</div></div>
+      <div class="n"><div class="v">100%</div><div class="k">Founder-led engagements</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Principles -->
+<section class="principles">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">/ 06 — Operating principles</div>
+        <h2 class="big" style="margin-top: 16px;">How we work.</h2>
+      </div>
+      <div class="tag">Six rules</div>
+    </div>
+    <div class="row">
+      <div class="p">
+        <div class="num">P.01</div>
+        <h3>Own the outcome,<br/>not the activity.</h3>
+        <p>If the deal doesn't close, it doesn't matter how many emails we sent. We measure ourselves on signed contracts.</p>
+      </div>
+      <div class="p">
+        <div class="num">P.02</div>
+        <h3>Write like a human.<br/>Always.</h3>
+        <p>No "I came across your profile" templates. Every sequence is read out loud before it ships. If it doesn't sound human, it doesn't go.</p>
+      </div>
+      <div class="p">
+        <div class="num">P.03</div>
+        <h3>Channels compound.<br/>One alone is fragile.</h3>
+        <p>Email gets ignored, LinkedIn gets crowded, calls get screened. Layered together they become a system that survives any single failure.</p>
+      </div>
+      <div class="p">
+        <div class="num">P.04</div>
+        <h3>Strategy first.<br/>Always.</h3>
+        <p>We don't sell volume. We define the ICP, sharpen the message, then turn on the channels. Bad ICP, bad message — no volume saves you.</p>
+      </div>
+      <div class="p">
+        <div class="num">P.05</div>
+        <h3>You own the systems.<br/>Not us.</h3>
+        <p>Your CRM. Your domains. Your data. If we part ways tomorrow, you walk away with a fully operational engine — not a black box.</p>
+      </div>
+      <div class="p">
+        <div class="num">P.06</div>
+        <h3>Show the work.<br/>Every week.</h3>
+        <p>Weekly reports, live dashboards, and a Slack channel that doesn't get muted. Transparency is the floor, not the ceiling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="story">
+  <div class="container">
+    <div class="row">
+      <div class="l">
+        <div class="eyebrow">/ 07 — Story</div>
+        <h2 style="margin-top: 16px;">Why<br/><em>OutreachX</em><br/>exists.</h2>
+      </div>
+      <div class="r">
+        <div class="chapter">
+          <div class="num">CH. 01 — THE PROBLEM</div>
+          <h3>Outreach got commoditized.</h3>
+          <p>The market filled with agencies blasting templates and "AI-powered" tooling that flooded inboxes with sameness. Reply rates collapsed. Buyers stopped trusting the channel. The metrics still looked busy — but pipeline got softer every quarter.</p>
+        </div>
+        <div class="chapter">
+          <div class="num">CH. 02 — THE INSIGHT</div>
+          <h3>Pipeline isn't a campaign — it's a cycle.</h3>
+          <p>The agencies that worked weren't running better campaigns; they were running better cycles. Strategy, outbound, follow-up, closing, hand-off — owned by one team, accountable for one number. We rebuilt the agency around that idea.</p>
+        </div>
+        <div class="chapter">
+          <div class="num">CH. 03 — THE PROMISE</div>
+          <h3>One engine. Lead to contract.</h3>
+          <p>We sell the engine, not the activity. ICP. Message. Channels. Pipeline. Close. CRM. Reporting. One owner, one accountable team, one signed contract at the end of it.</p>
+        </div>
+        <div class="chapter">
+          <div class="num">CH. 04 — TODAY</div>
+          <h3>15 engagements deep.</h3>
+          <p>From real estate in Texas to fintech in Dubai to cybersecurity in London, the model holds. The packaging is tight, the team is sharp, and we're picking 4–6 new engagements a year — selectively.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: var(--ox-ink); color: var(--ox-mist); padding: 120px 0;">
+  <div class="container">
+    <h2 class="big" style="margin-bottom: 24px;">Become engagement <em style="font-style:italic; color: var(--ox-blue-3); font-weight:500;">№16.</em></h2>
+    <div style="display:flex; gap:16px; flex-wrap: wrap;">
+      <a href="contact.html" class="btn btn-primary on-dark">Book a call →</a>
+      <a href="work.html" class="btn btn-ghost" style="color: var(--ox-mist);">See past work</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row"><h2>Excellence<br/>Through <em style="font-style:italic; font-weight:500; color: var(--ox-blue-3);">Connection.</em></h2></div>
+    <div class="row">
+      <div class="col"><h4>Studio</h4><p>Founded 2024</p><p>Baraa Shaarawy, Founder</p><p>Dubai · UAE</p></div>
+      <div class="col"><h4>Navigate</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div class="col"><h4>Disciplines</h4><a href="services.html">Outbound</a><a href="services.html">Pipeline</a><a href="services.html">RevOps</a><a href="services.html">Strategy</a></div>
+      <div class="col"><h4>Get in touch</h4><a href="mailto:hello@outreachx.com">hello@outreachx.com</a><a href="contact.html">Book a call</a><a href="#">LinkedIn</a></div>
+    </div>
+    <div class="legal"><div>© 2026 OutreachX. All rights reserved.</div><div>Built for revenue · Designed for trust</div></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OutreachX — Services & Pricing</title>
+<link rel="stylesheet" href="site.css"/>
+<style>
+  .page-head {
+    padding: 140px 0 80px;
+    background: var(--ox-paper-warm);
+    border-bottom: 1px solid var(--ox-line);
+  }
+  .page-head h1 {
+    font-weight: 900;
+    font-size: clamp(64px, 11vw, 180px);
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    margin: 24px 0 0;
+  }
+  .page-head h1 em { font-style: italic; color: var(--ox-blue); font-weight: 500; }
+  .page-head .lede {
+    margin-top: 40px;
+    max-width: 64ch;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ox-blue);
+  }
+
+  /* Discipline rows */
+  .disciplines .disc {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.4fr;
+    gap: 40px;
+    padding: 56px 0;
+    border-bottom: 1px solid var(--ox-line);
+    align-items: start;
+  }
+  .disciplines .disc:last-child { border-bottom: none; }
+  .disciplines .disc .num {
+    font-family: var(--ox-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ox-blue);
+  }
+  .disciplines .disc h2 {
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    color: var(--ox-navy);
+  }
+  .disciplines .disc h2 em { font-style: italic; color: var(--ox-blue); font-weight: 500; }
+  .disciplines .disc p {
+    margin: 24px 0 0;
+    color: var(--ox-blue);
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 44ch;
+  }
+  .disciplines .disc ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 14px;
+  }
+  .disciplines .disc li {
+    padding: 16px 0;
+    border-top: 1px solid var(--ox-line);
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px;
+  }
+  .disciplines .disc li:last-child { border-bottom: 1px solid var(--ox-line); }
+  .disciplines .disc li .name {
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: var(--ox-navy);
+  }
+  .disciplines .disc li .meta {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+  }
+
+  /* Pricing */
+  .pricing { background: var(--ox-ink); color: var(--ox-mist); }
+  .pricing h2 {
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 112px);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin: 0 0 16px;
+  }
+  .pricing h2 em { font-style: italic; color: var(--ox-blue-3); font-weight: 500; }
+  .pricing .sub {
+    font-size: 18px;
+    color: var(--ox-blue-3);
+    max-width: 56ch;
+    margin: 0 0 56px;
+    line-height: 1.5;
+  }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ox-line-dark);
+    border-left: 1px solid var(--ox-line-dark);
+  }
+  .plan {
+    padding: 36px 32px 40px;
+    border-right: 1px solid var(--ox-line-dark);
+    border-bottom: 1px solid var(--ox-line-dark);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .plan.featured {
+    background: linear-gradient(180deg, rgba(112,130,167,0.10), transparent);
+  }
+  .plan .badge {
+    position: absolute;
+    top: 0; right: 24px;
+    transform: translateY(-50%);
+    background: var(--ox-mist);
+    color: var(--ox-ink);
+    padding: 6px 14px;
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .plan .tier {
+    font-family: var(--ox-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+  }
+  .plan h3 {
+    font-weight: 900;
+    font-size: 42px;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin: 8px 0 12px;
+  }
+  .plan .what {
+    font-size: 15px;
+    color: var(--ox-blue-3);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .plan .price {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 6px;
+  }
+  .plan .price .n {
+    font-weight: 900;
+    font-size: 64px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .plan .price .per { color: var(--ox-blue-3); font-size: 14px; font-family: var(--ox-mono); letter-spacing: 0.12em; }
+  .plan .min {
+    font-family: var(--ox-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ox-blue-2);
+    margin-bottom: 32px;
+  }
+  .plan ul {
+    list-style: none; padding: 0; margin: 0 0 32px;
+    display: grid; gap: 12px;
+  }
+  .plan li {
+    font-size: 14px;
+    color: var(--ox-mist);
+    line-height: 1.4;
+    padding-left: 22px;
+    position: relative;
+  }
+  .plan li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 10px; height: 1px;
+    background: var(--ox-blue-2);
+  }
+  .plan .cta-wrap { margin-top: auto; }
+
+  /* FAQ */
+  .faq { background: var(--ox-paper-warm); }
+  .faq .row { gap: 48px; }
+  .faq .left { grid-column: span 4; }
+  .faq .right { grid-column: span 8; }
+  .faq .left h2 {
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  .faq details {
+    border-top: 1px solid var(--ox-line);
+    padding: 20px 0;
+  }
+  .faq details:last-child { border-bottom: 1px solid var(--ox-line); }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    color: var(--ox-navy);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+';
+    font-family: var(--ox-mono);
+    font-weight: 400;
+    color: var(--ox-blue);
+    transition: transform 200ms;
+  }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p {
+    margin: 16px 0 0;
+    color: var(--ox-blue);
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 56ch;
+  }
+
+  @media (max-width: 900px) {
+    .disciplines .disc { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .faq .left, .faq .right { grid-column: span 12; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">
+    <svg class="x" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M 8 3 L 32 3 L 92 97 L 68 97 Z"/>
+      <path d="M 92 3 L 68 3 L 8 97 L 32 97 Z"/>
+    </svg>
+    <span class="name">OUTREACHX</span>
+  </a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="cta">Book a call →</a>
+</nav>
+
+<section class="page-head" data-screen-label="02 Services — Head">
+  <div class="container">
+    <div class="eyebrow">[ 02 ] &nbsp;Services & pricing</div>
+    <h1>The full<br/><em>revenue engine.</em></h1>
+    <p class="lede">Four disciplines. Twelve services. Three productised packages. You pick the surface area — we own the outcome.</p>
+  </div>
+</section>
+
+<section class="disciplines">
+  <div class="container">
+
+    <div class="disc">
+      <div>
+        <div class="num">A · OUTBOUND</div>
+      </div>
+      <div>
+        <h2>Outreach &<br/><em>lead-gen.</em></h2>
+        <p>The first conversation. Targeted, multi-channel, written in a voice that sounds like a person — because it is one.</p>
+      </div>
+      <ul>
+        <li><span class="name">LinkedIn outreach &amp; lead generation</span><span class="meta">A.01</span></li>
+        <li><span class="name">Cold email sequences &amp; automation</span><span class="meta">A.02</span></li>
+        <li><span class="name">Cold calling &amp; appointment setting</span><span class="meta">A.03</span></li>
+      </ul>
+    </div>
+
+    <div class="disc">
+      <div>
+        <div class="num">B · PIPELINE</div>
+      </div>
+      <div>
+        <h2>Pipeline &<br/><em>sales.</em></h2>
+        <p>From first reply to signed paper. We don't hand off to your team at the meeting — we carry the deal until ink dries.</p>
+      </div>
+      <ul>
+        <li><span class="name">Full pipeline building &amp; management</span><span class="meta">B.01</span></li>
+        <li><span class="name">End-to-end sales cycle management</span><span class="meta">B.02</span></li>
+        <li><span class="name">Deal closing &amp; negotiation</span><span class="meta">B.03</span></li>
+      </ul>
+    </div>
+
+    <div class="disc">
+      <div>
+        <div class="num">C · TECH & SYSTEMS</div>
+      </div>
+      <div>
+        <h2>RevOps &<br/><em>systems.</em></h2>
+        <p>The plumbing under the engine. CRM, automation, scoring, hand-off rules — built once, running forever.</p>
+      </div>
+      <ul>
+        <li><span class="name">RevOps &amp; sales automation</span><span class="meta">C.01</span></li>
+        <li><span class="name">CRM setup &amp; management</span><span class="meta">C.02</span></li>
+        <li><span class="name">Sales infrastructure &amp; workflow automation</span><span class="meta">C.03</span></li>
+      </ul>
+    </div>
+
+    <div class="disc">
+      <div>
+        <div class="num">D · STRATEGY</div>
+      </div>
+      <div>
+        <h2>Strategy &<br/><em>positioning.</em></h2>
+        <p>Before we touch a single lead, we get the targeting and message right. Sharp ICP. Sharp copy. Sharp results.</p>
+      </div>
+      <ul>
+        <li><span class="name">Sales consultation &amp; strategy</span><span class="meta">D.01</span></li>
+        <li><span class="name">ICP definition &amp; targeting</span><span class="meta">D.02</span></li>
+        <li><span class="name">Outreach copy &amp; messaging strategy</span><span class="meta">D.03</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" data-screen-label="02 Services — Pricing">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ox-blue-2); margin-bottom: 24px;">/ 03 — TRANSPARENT, RESULTS-DRIVEN PACKAGES</div>
+    <h2>Pick a package.<br/><em>Or build your own.</em></h2>
+    <p class="sub">All packages include strategy, copy, and reporting. Pay monthly, three-month minimum. Want enterprise scope, custom team, or full RevOps build? Talk to us.</p>
+
+    <div class="price-grid">
+
+      <div class="plan">
+        <div class="tier">Tier 01</div>
+        <h3>Channel Focus</h3>
+        <div class="what">One channel, executed properly.</div>
+        <div class="price"><span class="n">$2,000</span><span class="per">/mo</span></div>
+        <div class="min">Minimum 3-month contract</div>
+        <ul>
+          <li>Single-channel outreach (email or LinkedIn)</li>
+          <li>ICP definition &amp; lead list</li>
+          <li>Campaign setup &amp; optimization</li>
+          <li>Monthly reporting</li>
+        </ul>
+        <div class="cta-wrap"><a href="contact.html" class="btn btn-primary on-dark">Get started →</a></div>
+      </div>
+
+      <div class="plan featured">
+        <div class="badge">Most popular</div>
+        <div class="tier">Tier 02</div>
+        <h3>Growth Stack</h3>
+        <div class="what">Two channels combined for compound reach.</div>
+        <div class="price"><span class="n">$3,500</span><span class="per">/mo</span></div>
+        <div class="min">Minimum 3-month contract</div>
+        <ul>
+          <li>All Channel Focus features</li>
+          <li>Dual-channel outreach (email + LinkedIn)</li>
+          <li>LinkedIn content creation</li>
+          <li>CRM integration</li>
+          <li>A/B testing &amp; optimization</li>
+        </ul>
+        <div class="cta-wrap"><a href="contact.html" class="btn btn-primary on-dark">Get started →</a></div>
+      </div>
+
+      <div class="plan">
+        <div class="tier">Tier 03</div>
+        <h3>Revenue Engine</h3>
+        <div class="what">Full system — email + LinkedIn + calls.</div>
+        <div class="price"><span class="n">$4,500</span><span class="per">/mo</span></div>
+        <div class="min">Minimum 3-month contract</div>
+        <ul>
+          <li>All Growth Stack features</li>
+          <li>Cold calling &amp; appointment setting</li>
+          <li>Dedicated SDR team</li>
+          <li>Lead scoring &amp; analytics</li>
+          <li>Appointment setting &amp; handover</li>
+          <li>5–10 qualified leads / month</li>
+        </ul>
+        <div class="cta-wrap"><a href="contact.html" class="btn btn-primary on-dark">Get started →</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="row">
+      <div class="left">
+        <div class="eyebrow">/ 04 — Frequently asked</div>
+        <h2 style="margin-top: 16px;">Plain<br/>answers.</h2>
+      </div>
+      <div class="right">
+        <details open>
+          <summary>How fast do you launch a campaign?</summary>
+          <p>From signature to first email sent: 7–10 business days. That window covers ICP refinement, list build, copy approval, sending infrastructure setup (domain warm-up where needed), and the first sequence going live.</p>
+        </details>
+        <details>
+          <summary>Do you actually close the deal, or just hand off meetings?</summary>
+          <p>Depends on the package. Channel Focus and Growth Stack hand off qualified meetings to your team. Revenue Engine includes end-to-end sales cycle management — we carry the deal through discovery, demo, negotiation and closing. Most clients on Revenue Engine treat us as their outsourced sales team.</p>
+        </details>
+        <details>
+          <summary>What if I already have a CRM and tooling?</summary>
+          <p>We plug into what you have — HubSpot, Salesforce, Pipedrive, Close, Apollo, Lemlist, Smartlead. If you don't have anything, we build the stack as part of onboarding (RevOps service). Either way you own the systems, not us.</p>
+        </details>
+        <details>
+          <summary>What industries do you work with?</summary>
+          <p>We've shipped pipelines for B2B SaaS, real estate, cybersecurity, fintech, marketing agencies, podcast networks, and software development firms. We're industry-agnostic — what matters is whether your offer has a clear ICP, a real ACV, and a willing operator on the other side.</p>
+        </details>
+        <details>
+          <summary>What does "qualified meeting" actually mean?</summary>
+          <p>Decision-maker or budget holder, fit with your ICP, problem we can solve, and an explicit accepted calendar invite. Anything less is a follow-up — not a meeting.</p>
+        </details>
+        <details>
+          <summary>Can we start with strategy only?</summary>
+          <p>Yes. We offer one-off engagements for ICP definition, messaging strategy, and RevOps setup. Most clients then move into a monthly package once the foundation is set.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: var(--ox-navy); color: var(--ox-mist); padding: 96px 0;">
+  <div class="container">
+    <h2 class="big" style="margin-bottom: 32px;">Ready to <em style="font-style:italic; color: var(--ox-blue-3); font-weight: 500;">talk</em> revenue?</h2>
+    <a href="contact.html" class="btn btn-primary on-dark">Book a 30-min call →</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <h2>Excellence<br/>Through <em style="font-style:italic; font-weight:500; color: var(--ox-blue-3);">Connection.</em></h2>
+    </div>
+    <div class="row">
+      <div class="col">
+        <h4>Studio</h4>
+        <p>Founded 2024</p>
+        <p>Baraa Shaarawy, Founder</p>
+        <p>Dubai · UAE</p>
+      </div>
+      <div class="col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col">
+        <h4>Disciplines</h4>
+        <a href="services.html">Outbound</a>
+        <a href="services.html">Pipeline</a>
+        <a href="services.html">RevOps</a>
+        <a href="services.html">Strategy</a>
+      </div>
+      <div class="col">
+        <h4>Get in touch</h4>
+        <a href="mailto:hello@outreachx.com">hello@outreachx.com</a>
+        <a href="contact.html">Book a call</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="legal">
+      <div>© 2026 OutreachX. All rights reserved.</div>
+      <div>Built for revenue · Designed for trust</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
